@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Chioma! 💙</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+    
+    <nav class="navbar">
+        <div class="nav-brand">💙 Chioma's Space</div>
+        <ul class="nav-menu">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#games" class="nav-link">Games</a></li>
+            <li><a href="#gallery" class="nav-link">Gallery</a></li>
+            <li><a href="#canvas" class="nav-link">Draw</a></li>
+            <li><a href="#vibes" class="nav-link">Vibes</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="section hero">
+        <div class="hero-content">
+            <div class="profile-card">
+                <div class="profile-img-wrapper">
+                    <img src="IMG_9491.JPG" alt="Chioma" class="profile-img">
+                    <div class="pulse-ring"></div>
+                </div>
+                <h1 class="glitch" data-text="Hey Chioma! 👋">Hey Chioma! 👋</h1>
+                <p class="subtitle">Welcome to your personal interactive playground!</p>
+                <div class="badges">
+                    <span class="badge">🎨 Artist</span>
+                    <span class="badge">💃 Dancer</span>
+                    <span class="badge">✨ Amazing</span>
+                </div>
+            </div>
+            <div class="floating-hearts">
+                <span>💙</span>
+                <span>✨</span>
+                <span>🎨</span>
+                <span>💃</span>
+                <span>🎵</span>
+                <span>💙</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="games" class="section">
+        <div class="container">
+            <h2 class="section-title">🎮 Fun & Games</h2>
+            
+            <div class="games-grid">
+                <div class="game-card">
+                    <h3>🎯 Memory Game</h3>
+                    <p>Test your memory skills!</p>
+                    <button class="btn btn-primary" onclick="startMemoryGame()">Play Now</button>
+                </div>
+
+                <div class="game-card">
+                    <h3>❌⭕ Tic-Tac-Toe</h3>
+                    <p>Classic game, endless fun!</p>
+                    <button class="btn btn-primary" onclick="startTicTacToe()">Play Now</button>
+                </div>
+
+                <div class="game-card">
+                    <h3>🎲 Random Compliment</h3>
+                    <p id="compliment">Click to get a compliment!</p>
+                    <button class="btn btn-primary" onclick="getCompliment()">Get One</button>
+                </div>
+
+                <div class="game-card">
+                    <h3>🎨 Color Picker</h3>
+                    <div class="color-display" id="colorDisplay">#4169E1</div>
+                    <button class="btn btn-primary" onclick="randomColor()">Random Color</button>
+                </div>
+            </div>
+
+            <div id="memoryGameModal" class="modal">
+                <div class="modal-content game-modal">
+                    <span class="close" onclick="closeMemoryGame()">&times;</span>
+                    <h3>Memory Game</h3>
+                    <div class="game-stats">
+                        <span>Moves: <span id="moves">0</span></span>
+                        <span>Time: <span id="timer">0</span>s</span>
+                    </div>
+                    <div id="memoryGrid" class="memory-grid"></div>
+                    <button class="btn btn-secondary" onclick="resetMemoryGame()">Reset</button>
+                </div>
+            </div>
+
+            <div id="ticTacToeModal" class="modal">
+                <div class="modal-content game-modal">
+                    <span class="close" onclick="closeTicTacToe()">&times;</span>
+                    <h3>Tic-Tac-Toe</h3>
+                    <div class="game-status" id="gameStatus">Your turn!</div>
+                    <div id="ticTacToeGrid" class="tictactoe-grid"></div>
+                    <button class="btn btn-secondary" onclick="resetTicTacToe()">New Game</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section">
+        <div class="container">
+            <h2 class="section-title">📸 Chioma's Moments</h2>
+            <p class="gallery-subtitle">Click on any photo to see the magic! 💙✨</p>
+            <div class="photo-gallery">
+                <div class="photo-item polaroid" onclick="openLightbox(0)" style="transform: rotate(-2deg);">
+                    <img src="IMG_9491.JPG" alt="Photo 1">
+                    <div class="photo-caption">✨ Pure Magic ✨</div>
+                    <div class="photo-overlay">
+                        <span class="overlay-text">💙 Click me!</span>
+                    </div>
+                </div>
+                <div class="photo-item polaroid" onclick="openLightbox(1)" style="transform: rotate(3deg);">
+                    <img src="IMG_9492.JPG" alt="Photo 2">
+                    <div class="photo-caption">🌟 Radiating Joy 🌟</div>
+                    <div class="photo-overlay">
+                        <span class="overlay-text">💙 Click me!</span>
+                    </div>
+                </div>
+                <div class="photo-item polaroid" onclick="openLightbox(2)" style="transform: rotate(-3deg);">
+                    <img src="IMG_9493.JPG" alt="Photo 3">
+                    <div class="photo-caption">💫 Simply Beautiful 💫</div>
+                    <div class="photo-overlay">
+                        <span class="overlay-text">💙 Click me!</span>
+                    </div>
+                </div>
+                <div class="photo-item polaroid" onclick="openLightbox(3)" style="transform: rotate(2deg);">
+                    <img src="IMG_9494.JPG" alt="Photo 4">
+                    <div class="photo-caption">🎨 Artist Vibes 🎨</div>
+                    <div class="photo-overlay">
+                        <span class="overlay-text">💙 Click me!</span>
+                    </div>
+                </div>
+                <div class="photo-item polaroid" onclick="openLightbox(4)" style="transform: rotate(-1deg);">
+                    <img src="IMG_9495.JPG" alt="Photo 5">
+                    <div class="photo-caption">💙 Absolutely Stunning 💙</div>
+                    <div class="photo-overlay">
+                        <span class="overlay-text">💙 Click me!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightboxImg" src="" alt="Full size">
+        <div class="lightbox-nav">
+            <button class="lightbox-btn" onclick="event.stopPropagation(); changeLightbox(-1)">❮</button>
+            <button class="lightbox-btn" onclick="event.stopPropagation(); changeLightbox(1)">❯</button>
+        </div>
+    </div>
+
+    <section id="canvas" class="section">
+        <div class="container">
+            <h2 class="section-title">🎨 Drawing Canvas</h2>
+            <div class="canvas-container">
+                <div class="canvas-tools">
+                    <input type="color" id="colorPicker" value="#4169E1">
+                    <input type="range" id="brushSize" min="1" max="20" value="5">
+                    <button class="btn btn-secondary" onclick="clearCanvas()">Clear</button>
+                    <button class="btn btn-primary" onclick="saveDrawing()">Save</button>
+                </div>
+                <canvas id="drawingCanvas"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section id="vibes" class="section">
+        <div class="container">
+            <h2 class="section-title">✨ Magic Corner</h2>
+            <div class="vibes-grid">
+                <div class="vibe-card">
+                    <div class="music-icon">🥠</div>
+                    <h3>Fortune Cookie</h3>
+                    <div id="fortuneDisplay" class="fortune-display">Click to reveal your fortune!</div>
+                    <button class="btn btn-primary" onclick="getFortune()">🥠 Crack It Open!</button>
+                </div>
+
+                <div class="vibe-card">
+                    <div class="music-icon mood-ring" id="moodRingIcon">💍</div>
+                    <h3>Mood Ring</h3>
+                    <div id="moodRingDisplay" class="mood-ring-display">Touch the ring to see your aura!</div>
+                    <button class="btn btn-primary" onclick="checkMoodRing()">✨ Read My Aura</button>
+                </div>
+
+                <div class="vibe-card">
+                    <div class="music-icon magic-ball" id="magicBall">🔮</div>
+                    <h3>Magic 8 Ball</h3>
+                    <input type="text" id="questionInput" class="question-input" placeholder="Ask a yes/no question...">
+                    <div id="magicAnswer" class="magic-answer">The spirits await your question...</div>
+                    <button class="btn btn-primary" onclick="askMagic8Ball()">🔮 Shake the Ball!</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Made with 💙 for Chioma</p>
+        <p class="footer-note">Keep being awesome! 🌟</p>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
